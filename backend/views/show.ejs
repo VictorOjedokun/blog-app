@@ -1,0 +1,15 @@
+<% title = post.title %>
+<%- include('partials-head') %>
+
+<article class="post-full">
+  <h1><%= post.title %></h1>
+  <p class="post-date"><%= new Date(post.created_at).toDateString() %></p>
+  <p class="post-body"><%= post.content %></p>
+</article>
+
+<form action="/posts/<%= post.id %>/delete" method="POST" onsubmit="return confirm('Delete this post?');">
+  <button type="submit" class="delete-btn">Delete</button>
+</form>
+<a href="/">&larr; Back to all posts</a>
+
+<%- include('partials-foot') %>

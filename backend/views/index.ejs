@@ -1,0 +1,16 @@
+<% title = 'Simple Blog' %>
+<%- include('partials-head') %>
+
+<% if (posts.length === 0) { %>
+  <p class="empty-state">No posts yet. <a href="/posts/new">Write the first one</a>.</p>
+<% } else { %>
+  <% posts.forEach(function(post) { %>
+    <article class="post-card">
+      <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+      <p class="post-date"><%= new Date(post.created_at).toDateString() %></p>
+      <p class="post-excerpt"><%= post.content.substring(0, 150) %><%= post.content.length > 150 ? '...' : '' %></p>
+    </article>
+  <% }); %>
+<% } %>
+
+<%- include('partials-foot') %>
